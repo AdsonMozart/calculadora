@@ -68,8 +68,22 @@
         }
 
         function Card({children, className, ...props}) {
+            const handleMove = (e) => {
+                const el = e.currentTarget
+                const r = el.getBoundingClientRect()
+                const x = (e.clientX - r.left) / r.width - 0.5
+                const y = (e.clientY - r.top) / r.height - 0.5
+                el.style.transform = ` perspective(800px) rotateY(${x * 12}deg) rotateX(${-y * 12}deg) scale(1.02)`
+            }
+            const handleLeave = (e) => {
+                e.currentTarget.style.transform = ''
+            }
+
             return (
-                <div className={`bg-(--background) shadow-(--shadow) rounded-2xl ${className ? className : ''}`}>
+                <div
+                    onMouseMove={handleMove}
+                    onMouseLeave={handleLeave}
+                    className={`bg-(--background) shadow-(--shadow) rounded-2xl transition-transform duration-150 ease-out ${className ? className : ''}`}>
                     {children}
                 </div>
             )
@@ -92,6 +106,7 @@
                 {input: "0", className: "flex-1 h-16"}, {input: ","}, {input: "=", className:"w-16 h-16 bg-[#7F45E2]"}
             ],
         ]
+
 
         function CalculatorDisplay({operation, result}) {
             return(
